@@ -48,7 +48,14 @@ jobs:
           [ -f "RoozNegarWidgetProvider.kt" ] && mv RoozNegarWidgetProvider.kt app/src/main/java/com/rooznegar/app/widget/
           [ -f "RoozNegarWidgetService.kt" ] && mv RoozNegarWidgetService.kt app/src/main/java/com/rooznegar/app/widget/
 
-          if [ ! -f "app/build.gradle.kts" ]; then
+          cat << 'EOF' > build.gradle.kts
+          plugins {
+              id("com.android.application") version "8.5.2" apply false
+              id("org.jetbrains.kotlin.android") version "2.0.20" apply false
+              id("org.jetbrains.kotlin.plugin.compose") version "2.0.20" apply false
+          }
+          EOF
+
           cat << 'EOF' > app/build.gradle.kts
           plugins {
               id("com.android.application")
@@ -94,7 +101,6 @@ jobs:
               implementation("androidx.navigation:navigation-compose:2.8.2")
           }
           EOF
-          fi
 
       - name: Download Vazirmatn Persian Font
         run: |
