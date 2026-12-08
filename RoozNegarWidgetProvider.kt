@@ -122,8 +122,7 @@ class RoozNegarWidgetProvider : AppWidgetProvider() {
             for (i in 0..6) {
                 val d = TripleCalendar.jdnToJalali(startOfWeekJdn + i)
                 val dKey = d.toKey()
-                val label = "${TripleCalendar.weekDaysShort[i]}
-${TripleCalendar.toPersianDigits(d.day)}"
+                val label = "${TripleCalendar.weekDaysShort[i]}${TripleCalendar.toPersianDigits(d.day)}"
                 views.setTextViewText(dayIds[i], label)
                 if (dKey == selectedDate.toKey()) {
                     views.setInt(dayIds[i], "setBackgroundResource", R.drawable.widget_day_selected)
